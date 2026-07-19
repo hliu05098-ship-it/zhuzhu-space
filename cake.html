@@ -1,0 +1,36 @@
+ <!DOCTYPE html>
+ <html>
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+     <title>My Birthday Page</title>
+     <style>
+         body {
+             margin: 0;
+             background: linear-gradient(160deg, #050510 0%, #0b1230 52%, #1c2c5b 100%);
+             overflow: hidden;
+             touch-action: none;
+         }
+         #canvas-box { width: 100vw; height: 100vh; }
+     </style>
+ </head>
+ <body>
+     <div id="canvas-box"></div>
+ 
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+     <script src="/assets/particle-cake.min.js"></script>
+     <script>
+         var cake = new ParticleCake('canvas-box', {
+             text: '朱晨阳宝宝\n生日快乐！',
+             particleCount: 15000
+         })
+         var z = Math.max(window.innerWidth * 0.25, 200)
+         cake.camera.position.z = z
+         cake.camera.updateProjectionMatrix()
+         function go() { cake.explode() }
+         document.body.addEventListener('click', go)
+         document.body.addEventListener('touchstart', go, { passive: true })
+         setTimeout(go, 5000)
+     </script>
+ </body>
+ </html>
